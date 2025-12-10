@@ -1,0 +1,127 @@
+---
+title: Core Concepts in Saleem
+description: Understand the fundamental building blocks of Saleem Documentation. Explore how projects, documents, and organization tools work together to streamline your documentation process.
+---
+
+## Overview
+
+Saleem Documentation provides a structured way to manage your project's docs. You organize content into projects, manage individual documents, collaborate with teams, and track changes with version control. These core concepts form the foundation of efficient documentation workflows.
+
+<Columns cols={2}>
+  <Card title="Projects" icon="folder" href="#">
+    Container for all your documentation. Group related docs logically.
+  </Card>
+  <Card title="Documents" icon="file-text" href="#">
+    Individual markdown or MDX files. Edit, preview, and publish seamlessly.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#">
+    Share, review, and merge changes with your team.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Track history, branch, and revert changes like Git.
+  </Card>
+</Columns>
+
+## Projects
+
+Projects act as top-level containers in Saleem. You create a project to house all documentation for a specific product or feature set.
+
+<Steps>
+  <Step title="Create a Project" icon="plus">
+    Navigate to the dashboard and select `New Project`. Enter a name like `MyApp Docs` and a description.
+  </Step>
+  <Step title="Structure Folders" icon="folder">
+    Add folders such as `guides/`, `api/`, and `changelog/` to organize your content.
+  </Step>
+  <Step title="Add Documents" icon="file-plus">
+    Upload or create new MDX files directly in the project tree.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use descriptive names for projects and folders to make navigation intuitive for your team.
+</Callout>
+
+## Document Management
+
+You manage documents as MDX files with frontmatter, headings, and components. Saleem supports live previews and syntax highlighting.
+
+<Tabs>
+  <Tab title="Basic Document" icon="file">
+    Start with YAML frontmatter for metadata.
+
+````mdx
+---
+title: My Guide
+description: A sample guide.
+---
+## Introduction
+
+Write your content here.
+````
+
+  </Tab>
+  <Tab title="Advanced with Components" icon="components">
+    Embed components for richer docs.
+
+````mdx
+<Callout kind="info">
+  This is interactive content.
+</Callout>
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+console.log("Hello, Saleem!");
+```
+```python
+print("Hello, Saleem!")
+```
+</CodeGroup>
+````
+
+  </Tab>
+</Tabs>
+
+## Collaboration Features
+
+Invite team members to projects for real-time editing and comments. You review changes via pull requests before merging.
+
+<Expandable title="Common Collaboration Workflow" default-open="true">
+  1. Assign reviewers to pull requests.
+  2. Resolve inline comments.
+  3. Merge and deploy automatically.
+</Expandable>
+
+## Version Control Basics
+
+Saleem integrates Git-like version control. You commit changes, create branches, and view history.
+
+<CodeGroup tabs="Commit,Branch,Merge">
+  ```bash
+  # Commit your document changes
+  git add docs/guides.mdx
+  git commit -m "Add installation guide"
+  ```
+  ```bash
+  # Create a feature branch
+  git checkout -b feature/new-api-docs
+  ```
+  ```bash
+  # Merge back to main
+  git checkout main
+  git merge feature/new-api-docs
+  ```
+</CodeGroup>
+
+```mermaid
+graph TD
+    A[Start Project] --> B[Create Document]
+    B --> C[Commit Changes]
+    C --> D{Review Needed?}
+    D -- Yes --> E[Pull Request]
+    E --> F[Merge]
+    D -- No --> F
+    F --> G[Deploy Docs]
+```
+
+These concepts integrate seamlessly. Start with a project, add documents, collaborate, and version control everything to maintain high-quality docs over time.

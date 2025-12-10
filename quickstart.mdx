@@ -1,0 +1,101 @@
+---
+title: Getting Started with Saleem
+description: Quickly set up your first documentation space in Saleem. This guide covers account creation, initial configuration, and creating your first project.
+---
+
+## Overview
+
+Saleem helps you organize and manage project documentation efficiently. Follow these steps to create your account, set up a documentation space, add your first document, and navigate the interface. You complete the setup in under five minutes.
+
+<Callout kind="tip">
+  Use a strong password during signup to secure your account.
+</Callout>
+
+## Sign Up and Log In
+
+Create your Saleem account to access the dashboard.
+
+<Steps>
+  <Step title="Visit Saleem" icon="globe">
+    Open your browser and go to `https://saleem.app`.
+  </Step>
+  <Step title="Sign Up" icon="user-plus">
+    Click **Sign Up** and enter your email, name, and password. Verify your email via the confirmation link.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the homepage and click **Log In**. Enter your credentials to reach the dashboard.
+  </Step>
+</Steps>
+
+## Create a Documentation Space
+
+Organize documents into spaces for different projects.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, select **New Space**.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `My Project Docs`, add a description, and choose visibility (`Private` or `Public`).
+  </Step>
+  <Step title="Save" icon="check">
+    Click **Create**. Your space appears in the sidebar.
+  </Step>
+</Steps>
+
+## Add Your First Document
+
+Add content using the visual editor or CLI.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit-3">
+    In your space, click **New Document**. Use the Markdown editor to write content. Preview changes in real-time and publish.
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the CLI and push Markdown files.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install -g @saleem/cli
+```
+```bash
+yarn global add @saleem/cli
+```
+    </CodeGroup>
+
+    Authenticate and deploy:
+
+````bash
+saleem login
+saleem space create --name "My Project Docs"
+saleem doc push ./docs/quickstart.mdx --space "My Project Docs"
+````
+  </Tab>
+</Tabs>
+
+## Basic Navigation
+
+Explore key areas with these navigation options.
+
+<Columns cols={2}>
+  <Card title="Sidebar" icon="menu" href="#">
+    Access spaces, documents, and settings. Use search for quick finds.
+  </Card>
+  <Card title="Editor" icon="edit" href="#">
+    Write and preview MDX. Components like `<Steps>` enhance interactivity.
+  </Card>
+  <Card title="Publish" icon="upload" href="#">
+    Deploy changes live. Share via public links.
+  </Card>
+  <Card title="Settings" icon="settings" href="#">
+    Manage users, themes, and integrations.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Navigation Tips" default-open="false">
+  Customize the sidebar by pinning favorite spaces. Use keyboard shortcuts like `<kbd>Ctrl</kbd>+<kbd>K</kbd>` for global search.
+</Expandable>
+
+<Callout kind="success">
+  Congratulations! You now have a live documentation space. Next, explore integrations or invite collaborators.
+</Callout>

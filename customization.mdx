@@ -1,0 +1,144 @@
+---
+title: Customizing Your Documentation Space
+description: Tailor Saleem to fit your branding and workflow needs. Learn how to apply custom colors, themes, and settings to make your documentation uniquely yours.
+---
+
+## Overview
+
+Customize Saleem Documentation to match your brand and optimize your workflow. Apply your brand color `{` `#3B82F6` `}` for a cohesive look, switch themes for better readability, configure workflows for team collaboration, and export settings for easy migration. These options ensure your documentation space feels uniquely yours.
+
+<Columns cols={3}>
+  <Card title="Brand Colors" icon="palette" href="#branding">
+    Set primary, secondary, and accent colors.
+  </Card>
+  <Card title="Themes" icon="moon" href="#themes">
+    Switch between light, dark, and custom themes.
+  </Card>
+  <Card title="Workflows" icon="settings" href="#workflows">
+    Tailor editing and publishing flows.
+  </Card>
+</Columns>
+
+## Branding with Colors
+
+Define your brand identity by updating colors in the configuration file. Saleem uses a JSON config for primary branding elements.
+
+<Callout kind="tip">
+  Restart your documentation server after color changes to apply them instantly.
+</Callout>
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "branding": {
+    "primary": "#3B82F6",
+    "secondary": "#1E40AF",
+    "accent": "#60A5FA",
+    "background": "#FFFFFF"
+  }
+}
+```
+
+```yaml
+branding:
+  primary: '#3B82F6'
+  secondary: '#1E40AF'
+  accent: '#60A5FA'
+  background: '#FFFFFF'
+```
+</CodeGroup>
+
+## Theme Customization
+
+Choose or create themes to improve user experience. Saleem supports light, dark, and custom modes.
+
+<Tabs>
+  <Tab title="Light Theme" icon="sun">
+    Ideal for daytime use with high contrast.
+    
+    ```json
+    {
+      "theme": {
+        "mode": "light",
+        "font": "Inter",
+        "contrast": "high"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Dark Theme" icon="moon">
+    Reduces eye strain in low-light environments.
+    
+    ```json
+    {
+      "theme": {
+        "mode": "dark",
+        "font": "Inter",
+        "contrast": "medium"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Custom Theme" icon="paint-bucket">
+    Define your own with CSS variables.
+    
+    <Expandable title="Advanced CSS Variables" default-open="false">
+      Override defaults like `--primary-color: #3B82F6;`.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Workflow Configurations
+
+Streamline your documentation process with custom workflows. Enable features like version control integration or auto-publishing.
+
+<Steps>
+  <Step title="Enable Git Integration" icon="git-branch">
+    Add your repository URL in settings.
+    
+    ```json
+    {
+      "workflow": {
+        "git": {
+          "enabled": true,
+          "repo": "https://github.com/your-org/saleem-docs"
+        }
+      }
+    }
+    ```
+  </Step>
+  <Step title="Set Auto-Publish" icon="rocket">
+    Configure triggers for deployments.
+  </Step>
+  <Step title="Team Permissions" icon="users">
+    Assign roles like editor or viewer.
+  </Step>
+</Steps>
+
+## Export and Import Options
+
+Backup or migrate your configurations easily. Export creates a portable JSON file; import restores settings across instances.
+
+| Action     | Format | Use Case                  |
+|------------|--------|---------------------------|
+| Export     | JSON   | Backup or team sharing    |
+| Import     | JSON   | Restore from backup       |
+| Export     | Markdown | Full docs export          |
+
+<CodeGroup tabs="Export,Import">
+```bash
+# Export command
+saleem export --format=json --output=config-backup.json
+```
+
+```bash
+# Import command
+saleem import --file=config-backup.json --overwrite=true
+```
+</CodeGroup>
+
+<Callout kind="success">
+  Test imports in a staging environment first to avoid overwriting live settings.
+</Callout>
+
+These customizations make Saleem your perfect documentation companion. Experiment with combinations to find the ideal setup for your project.

@@ -1,0 +1,165 @@
+---
+title: Changelog
+description: Track the evolution of Saleem Documentation with our release notes. See what's new in recent updates and improvements.
+---
+
+## Overview
+
+Saleem Documentation evolves rapidly to help you build stunning, interactive docs sites. Review recent releases below to discover new MDX components, performance boosts, and fixes that enhance your workflow. Use the version selector in the navigation to explore archived notes.
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#v120">
+    Real-time previews and advanced theming.
+  </Card>
+  <Card title="v1.1.0" icon="settings" href="#v110">
+    Enhanced API reference tools.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Enable auto-updates in your project settings to receive new features seamlessly. Check your `saleem.config.js` file for the `autoUpdate` option.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added `<Video>` and `<Iframe>` components for rich media embeds in your docs.
+- Introduced real-time preview mode: Edit MDX and see changes instantly without rebuilds.
+
+## Improvements
+
+- Optimized build times by `>40%` for sites with 50+ pages.
+- Enhanced syntax highlighting with 20 new themes.
+
+## Bug Fixes
+
+- Fixed parsing errors in nested `<Tabs>` with code blocks.
+- Resolved mobile layout shifts on `<Columns>` grids.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New `<ParamField>` and `<ResponseField>` for API documentation sidebars.
+- `<Request>` and `<Response>` components now support custom tabs like "JavaScript,Python,cURL".
+
+## Bug Fixes
+
+- Corrected escaping for `{` and `}` in prose text.
+- Patched hydration mismatches in `<Steps>` on SSR.
+
+## Improvements
+
+- `<Update>` component now supports `tags` arrays for better filtering.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX components: `<Callout>`, `<Card>`, `<Columns>`, `<Steps>`, `<Tabs>`.
+- Full Mermaid support via code blocks (no JSX wrapper needed).
+- YAML frontmatter validation for error-free pages.
+
+## Breaking Changes
+
+- Renamed `Callout type` to `kind` attribute (e.g., `kind="info"`).
+
+## Initial Setup
+
+- Run `npx create-saleem@latest my-docs` to bootstrap your site.
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade Saleem Documentation in your project.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Run this command to view your installed version:
+
+    ```bash
+    npm list saleem-docs
+    ```
+  </Step>
+  <Step title="Update Package" icon="download">
+    Upgrade using your preferred package manager:
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+        ```bash
+        npm install saleem-docs@latest
+        ```
+      </Tab>
+      <Tab title="yarn" icon="package">
+        ```bash
+        yarn add saleem-docs@latest
+        ```
+      </Tab>
+      <Tab title="pnpm" icon="package">
+        ```bash
+        pnpm add saleem-docs@latest
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Rebuild Site" icon="rocket">
+    Clear cache and rebuild:
+
+    ```bash
+    rm -rf .saleem-cache
+    npm run build
+    npm run dev
+    ```
+  </Step>
+</Steps>
+
+<CodeGroup tabs="saleem.config.js,package.json">
+  ```javascript
+  // saleem.config.js - Add new features
+  module.exports = {
+    theme: {
+      brandColor: '#3B82F6',
+    },
+    components: {
+      video: true,
+      api: true,
+    },
+  };
+  ```
+  ```json
+  {
+    "dependencies": {
+      "saleem-docs": "^1.2.0"
+    }
+  }
+  ```
+</CodeGroup>
+
+## Upcoming Changes
+
+<Expandable title="Planned for v1.3.0" default-open="false">
+
+Get early access to previews:
+
+- AI-assisted MDX generation.
+- Full-text search across all pages.
+- Custom component slots.
+
+Stay tuned via our [GitHub repository](https://github.com/saleem/docs).
+
+</Expandable>
+
+<Callout kind="info">
+  Report issues or suggest features on GitHub. Your feedback shapes Saleem Documentation.
+</Callout>

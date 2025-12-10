@@ -1,0 +1,148 @@
+---
+title: Integrating Saleem with Other Tools
+description: Connect Saleem Documentation to your favorite third-party services for enhanced productivity. This guide covers popular integrations and setup instructions.
+---
+
+## Overview
+
+Saleem Documentation integrates seamlessly with popular tools to streamline your workflow. You sync content with GitHub for version control, connect collaboration platforms like Slack for team updates, automate tasks via the API, and export documents to various formats. Start by generating an integration token from your account settings.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="#github-integration">
+    Sync repositories and automate documentation updates.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration-tools">
+    Notify teams on changes via Slack or Discord.
+  </Card>
+  <Card title="API Access" icon="key" href="#api-access">
+    Build custom automations with REST endpoints.
+  </Card>
+</Columns>
+
+## GitHub Integration
+
+Connect Saleem to GitHub to automatically publish documentation from your repositories. This keeps your docs in sync with code changes.
+
+<Steps>
+  <Step title="Generate Token" icon="key">
+    In Saleem settings, navigate to Integrations > GitHub. Click "Create Token" and copy the generated value.
+  </Step>
+  <Step title="Configure Repository" icon="settings">
+    Authorize Saleem in your GitHub repo settings under Webhooks. Set the payload URL to `https://api.saleemdocs.com/webhooks/github`.
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Push a commit to your repo. Verify the doc update appears in Saleem within 30 seconds.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use branch protection rules in GitHub to require doc approvals before merging.
+</Callout>
+
+## Collaboration Tools
+
+Link Saleem to team communication apps. Receive notifications for doc updates, comments, or approvals.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+    Create a Slack app and get your webhook URL.
+
+    <CodeGroup tabs="JavaScript,cURL">
+      ```javascript
+      const webhookUrl = 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK';
+      fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: 'New doc published in Saleem: https://docs.saleem.com/project'
+        })
+      });
+      ```
+
+      ```bash
+      curl -X POST https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK \
+        -H 'Content-Type: application/json' \
+        -d '{"text": "New doc published in Saleem: https://docs.saleem.com/project"}'
+      ```
+    </CodeGroup>
+
+    Paste the webhook into Saleem under Integrations > Slack.
+  </Tab>
+  <Tab title="Discord" icon="discourse">
+    Use Discord's Incoming Webhooks feature.
+
+    In Saleem, enter your Discord webhook URL: `https://discord.com/api/webhooks/YOUR/WEBHOOK/ID`.
+  </Tab>
+</Tabs>
+
+## API Access for Automation
+
+Access Saleem's REST API to automate documentation workflows. Authenticate with a personal access token.
+
+First, create a token:
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_TOKEN}`
+</ParamField>
+
+<Request tabs="JavaScript,Python" show-lines="true">
+  ```javascript
+  const token = 'YOUR_TOKEN';
+  const response = await fetch('https://api.saleemdocs.com/v1/docs', {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    }
+  });
+  const docs = await response.json();
+  console.log(docs);
+  ```
+
+  ```python
+  import requests
+  token = 'YOUR_TOKEN'
+  headers = {
+      'Authorization': f'Bearer {token}',
+      'Content-Type': 'application/json'
+  }
+  response = requests.get('https://api.saleemdocs.com/v1/docs', headers=headers)
+  docs = response.json()
+  print(docs)
+  ```
+</Request>
+
+<Response tabs="200">
+```json
+{
+  "docs": [
+    {
+      "id": "doc_123",
+      "title": "Getting Started",
+      "slug": "getting-started",
+      "updated_at": "2024-10-15T10:30:00Z"
+    }
+  ],
+  "total": 1
+}
+```
+</Response>
+
+## Export to External Formats
+
+Export your documentation to PDF, Markdown, or HTML for sharing outside Saleem.
+
+<Expandable title="Advanced Export Options" default-open="false">
+  Use the API endpoint `/v1/export/{doc_id}` with format query param.
+
+  | Format   | Query Param | Use Case                  |
+  |----------|-------------|---------------------------|
+  | PDF     | `format=pdf` | Printable reports        |
+  | Markdown | `format=md`  | GitHub README imports    |
+  | HTML    | `format=html`| Static site generation   |
+
+  Example: `https://api.saleemdocs.com/v1/export/doc_123?format=pdf`
+</Expandable>
+
+<Callout kind="success">
+  Exports respect your permissions and include all linked images.
+</Callout>
